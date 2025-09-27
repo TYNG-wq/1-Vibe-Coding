@@ -5,23 +5,10 @@
         <h1>Master Your Financial Future</h1>
         <p class="hero-subtitle">Join our exclusive webinar and discover the 3 pillars of comprehensive financial planning</p>
         <div class="cta-section">
-          <form class="signup-form" @submit.prevent="submitForm">
-            <input
-              v-model="formData.name"
-              type="text"
-              placeholder="Your Name"
-              required
-            >
-            <input
-              v-model="formData.email"
-              type="email"
-              placeholder="Your Email"
-              required
-            >
-            <button type="submit" class="cta-button" :disabled="isSubmitting">
-              {{ isSubmitting ? 'Registering...' : 'Reserve My Spot - FREE' }}
-            </button>
-          </form>
+          <OptInForm
+            button-text="Reserve My Spot - FREE"
+            source-form="hero_form"
+          />
           <p class="form-note">Limited seats available • No credit card required</p>
         </div>
       </div>
@@ -30,44 +17,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
-
-const emit = defineEmits(['signup'])
-
-const isSubmitting = ref(false)
-const formData = reactive({
-  name: '',
-  email: ''
-})
-
-const isValidEmail = (email) => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  return emailRegex.test(email)
-}
-
-const submitForm = async () => {
-  if (!formData.name.trim() || !formData.email.trim()) {
-    alert('Please fill in all fields')
-    return
-  }
-
-  if (!isValidEmail(formData.email)) {
-    alert('Please enter a valid email address')
-    return
-  }
-
-  isSubmitting.value = true
-
-  // Simulate form submission
-  setTimeout(() => {
-    emit('signup', { ...formData })
-
-    // Reset form
-    formData.name = ''
-    formData.email = ''
-    isSubmitting.value = false
-  }, 1500)
-}
+// No script logic needed - OptInForm handles everything
 </script>
 
 <style scoped>
@@ -96,42 +46,7 @@ const submitForm = async () => {
   opacity: 0.9;
 }
 
-.signup-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.signup-form input {
-  padding: 15px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 8px;
-  outline: none;
-}
-
-.cta-button {
-  background: #f59e0b;
-  color: white;
-  padding: 15px 30px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.cta-button:hover:not(:disabled) {
-  background: #d97706;
-}
-
-.cta-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
+/* Form styles now handled by OptInForm component */
 
 .form-note {
   font-size: 0.9rem;
